@@ -1,0 +1,1 @@
+<!-- Coding standards, branching strategy, commit conventions, and code review process. -->

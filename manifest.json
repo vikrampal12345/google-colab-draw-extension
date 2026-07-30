@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Colab Draw Extension",
+  "version": "1.0.0",
+  "description": "Add a drawing cell to Google Colab notebooks.",
+
+
+
+  "content_scripts": [
+    {
+      "matches": ["https://colab.research.google.com/*"],
+      "js": ["content.js"]
+     
+    }
+  ],
+
+  "host_permissions": [
+    "https://colab.research.google.com/*"
+  ]
+}

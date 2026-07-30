@@ -31,9 +31,12 @@ console.log("Colab Draw Extension Loaded");
 import { DrawCell } from "./canvas/DrawCell.js";
 
 // Create only one DrawCell instance
-let drawCell = null;
+// let drawCell = null;
 
 function openDrawCell() {
+
+    console.log("Draw button clicked");
+
     const focusedCell = document.querySelector(".notebook-cell.focused");
 
     if (!focusedCell) {
@@ -41,11 +44,18 @@ function openDrawCell() {
     }
 
     // Create the DrawCell only once
-    if (!drawCell) {
-        drawCell = new DrawCell();
-    }
+    // if (!drawCell) {
+    //     drawCell = new DrawCell();
+    // }
 
-    drawCell.insert(focusedCell);
+    // drawCell.insert(focusedCell);
+
+    
+
+        const drawCell = new DrawCell();
+
+        drawCell.insert(focusedCell);
+    
 }
 
 

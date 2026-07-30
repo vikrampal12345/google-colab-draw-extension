@@ -21,7 +21,7 @@
 
 // canvas/DrawCell.js
 
-
+import { ResizeManager } from "./ResizeManager.js";
 export class DrawCell {
     constructor() {
         this.element = null;
@@ -33,14 +33,23 @@ export class DrawCell {
 
         // Temporary styles
         cell.style.border = "1px solid #ccc";
-        cell.style.padding = "10px";
         cell.style.margin = "10px 0";
+
+        cell.style.display = "flex";
+        cell.style.flexDirection = "column";
+        cell.style.height = "300px";
 
         // Header
         const header = document.createElement("div");
         header.style.display = "flex";
         header.style.justifyContent = "space-between";
         header.style.alignItems = "center";
+
+        // Resize
+        const resizeHandle = document.createElement("div");
+
+        resizeHandle.className = "resize-handle";
+        resizeHandle.textContent = "═════";
 
         // Title
         const title = document.createElement("h3");
@@ -61,6 +70,26 @@ export class DrawCell {
 
         // Add header to cell
         cell.appendChild(header);
+
+        const content = document.createElement("div");
+
+        content.className = "draw-content";
+
+        content.style.flex = "1";
+
+        content.style.background = "#f8f8f8";
+
+        content.style.borderTop = "1px solid #ddd";
+
+        content.style.borderBottom = "1px solid #ddd";
+
+        cell.appendChild(content);
+
+        // Canvas will be added here later
+
+        cell.appendChild(resizeHandle);
+        const resizeManager = new ResizeManager();
+        resizeManager.attach(cell, resizeHandle);
 
         this.element = cell;
         return cell;

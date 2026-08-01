@@ -94,7 +94,7 @@ window.addEventListener("load", () => {
 
 //Toolbar
 
-import { Toolbar } from "./toolbar.js";
+import { Toolbar } from "./toolbar/Toolbar.js";
 
 const toolbar = new Toolbar((tool) => {
   console.log("Selected tool:", tool);

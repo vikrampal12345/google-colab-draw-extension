@@ -25,7 +25,7 @@ export class Toolbar {
     this.selectedTool = "pen";
   }
 
-  create() {
+  create(parentElement) {
     // Prevent duplicate toolbar
     const existing = document.getElementById("colab-draw-toolbar");
     if (existing) existing.remove();
@@ -34,20 +34,19 @@ export class Toolbar {
     toolbar.id = "colab-draw-toolbar";
 
     Object.assign(toolbar.style, {
-      position: "fixed",
-      top: "80px",
-      right: "20px",
-      display: "flex",
-      flexDirection: "column",
-      gap: "8px",
-      padding: "10px",
-      background: "#ffffff",
-      border: "1px solid #ccc",
-      borderRadius: "8px",
-      boxShadow: "0 2px 10px rgba(0,0,0,0.2)",
-      zIndex: "999999",
-      fontFamily: "Arial, sans-serif",
-    });
+        position: "absolute",
+        top: "10px",
+        right: "10px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "8px",
+        padding: "10px",
+        background: "#ffffff",
+        border: "1px solid #ccc",
+        borderRadius: "8px",
+        boxShadow: "0 2px 10px rgba(0,0,0,0.2)",
+        zIndex: "10",
+      });
 
     const title = document.createElement("div");
     title.textContent = "Drawing Tools";
@@ -98,7 +97,7 @@ export class Toolbar {
       toolbar.appendChild(btn);
     });
 
-    document.body.appendChild(toolbar);
+    parentElement.appendChild(toolbar);
   }
 
   destroy() {

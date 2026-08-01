@@ -34,6 +34,7 @@ export class DrawCell {
         // Temporary styles
         cell.style.border = "1px solid #ccc";
         cell.style.margin = "10px 0";
+        cell.style.position = "relative";
 
         cell.style.display = "flex";
         cell.style.flexDirection = "column";
@@ -120,5 +121,3 @@ export class DrawCell {
         }
     }
 }
-
-cell.style.position = "relative";

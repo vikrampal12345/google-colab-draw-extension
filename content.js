@@ -91,3 +91,15 @@ function addDrawButton() {
 window.addEventListener("load", () => {
     setTimeout(addDrawButton, 2000);
 });
+
+//Toolbar
+
+import { Toolbar } from "./toolbar.js";
+
+const toolbar = new Toolbar((tool) => {
+  console.log("Selected tool:", tool);
+
+  // Pass this tool to your drawing module.
+});
+
+toolbar.create();

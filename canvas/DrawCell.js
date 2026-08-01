@@ -121,4 +121,4 @@ export class DrawCell {
     }
 }
 
-drawCell.style.position = "relative";
+cell.style.position = "relative";

@@ -46,7 +46,6 @@ export class Toolbar {
 });
 
     const title = document.createElement("div");
-    title.textContent = "Drawing Tools";
     title.style.fontWeight = "bold";
     title.style.marginBottom = "8px";
 

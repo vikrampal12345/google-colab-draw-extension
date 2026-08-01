@@ -25,15 +25,17 @@ import { ResizeManager } from "./ResizeManager.js";
 export class DrawCell {
     constructor() {
         this.element = null;
+        this.content = null;
     }
-     
-   create() {
+
+    create() {
         const cell = document.createElement("div");
         cell.className = "draw-cell";
 
         // Temporary styles
         cell.style.border = "1px solid #ccc";
         cell.style.margin = "10px 0";
+        cell.style.position = "relative";
 
         cell.style.display = "flex";
         cell.style.flexDirection = "column";
@@ -71,9 +73,17 @@ export class DrawCell {
         // Add header to cell
         cell.appendChild(header);
 
+        const toolbarContainer = document.createElement("div");
+        toolbarContainer.className = "toolbar-container";
+        cell.appendChild(toolbarContainer);
+
+        this.toolbarContainer = toolbarContainer;
+
         const content = document.createElement("div");
 
         content.className = "draw-content";
+
+        this.content = content;
 
         content.style.flex = "1";
 
@@ -94,7 +104,7 @@ export class DrawCell {
         this.element = cell;
         return cell;
     }
-    
+
 
     // Insert the Draw Cell after a notebook cell
     insert(anchorElement) {

@@ -29,6 +29,7 @@
 console.log("Colab Draw Extension Loaded");
 
 import { DrawCell } from "./canvas/DrawCell.js";
+import { Toolbar } from "./toolbar/Toolbar.js";
 
 // Create only one DrawCell instance
 // let drawCell = null;
@@ -43,21 +44,19 @@ function openDrawCell() {
         return;
     }
 
-    // Create the DrawCell only once
-    // if (!drawCell) {
-    //     drawCell = new DrawCell();
-    // }
+    // Create Draw Cell
+    const drawCell = new DrawCell();
+    drawCell.insert(focusedCell);
 
-    // drawCell.insert(focusedCell);
+    // Create Toolbar inside Draw Cell
 
-    
+    const toolbar = new Toolbar((tool) => {
+        console.log("Selected tool:", tool);
+    });
 
-        const drawCell = new DrawCell();
+    toolbar.create(drawCell.toolbarContainer);
 
-        drawCell.insert(focusedCell);
-    
 }
-
 
 function addDrawButton() {
     if (document.querySelector("#toolbar-add-draw")) return;

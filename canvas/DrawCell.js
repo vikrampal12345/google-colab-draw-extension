@@ -25,6 +25,7 @@ import { ResizeManager } from "./ResizeManager.js";
 export class DrawCell {
     constructor() {
         this.element = null;
+        this.content = null;
     }
      
    create() {
@@ -75,6 +76,8 @@ export class DrawCell {
         const content = document.createElement("div");
 
         content.className = "draw-content";
+
+        this.content = content;
 
         content.style.flex = "1";
 

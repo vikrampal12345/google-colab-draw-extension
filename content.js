@@ -54,7 +54,7 @@ function openDrawCell() {
         console.log("Selected tool:", tool);
     });
 
-    toolbar.create(drawCell.element);
+    toolbar.create(drawCell.content);
 }
 
 

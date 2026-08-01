@@ -34,19 +34,16 @@ export class Toolbar {
     toolbar.id = "colab-draw-toolbar";
 
     Object.assign(toolbar.style, {
-        position: "absolute",
-        top: "10px",
-        right: "10px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "8px",
-        padding: "10px",
-        background: "#ffffff",
-        border: "1px solid #ccc",
-        borderRadius: "8px",
-        boxShadow: "0 2px 10px rgba(0,0,0,0.2)",
-        zIndex: "10",
-      });
+    display: "flex",
+    flexDirection: "row",
+    gap: "8px",
+    padding: "8px",
+    background: "#f5f5f5",
+    borderBottom: "1px solid #ddd",
+    width: "100%",
+    boxSizing: "border-box",
+    alignItems: "center",
+});
 
     const title = document.createElement("div");
     title.textContent = "Drawing Tools";

@@ -27,8 +27,8 @@ export class DrawCell {
         this.element = null;
         this.content = null;
     }
-     
-   create() {
+
+    create() {
         const cell = document.createElement("div");
         cell.className = "draw-cell";
 
@@ -73,6 +73,12 @@ export class DrawCell {
         // Add header to cell
         cell.appendChild(header);
 
+        const toolbarContainer = document.createElement("div");
+        toolbarContainer.className = "toolbar-container";
+        cell.appendChild(toolbarContainer);
+
+        this.toolbarContainer = toolbarContainer;
+
         const content = document.createElement("div");
 
         content.className = "draw-content";
@@ -98,7 +104,7 @@ export class DrawCell {
         this.element = cell;
         return cell;
     }
-    
+
 
     // Insert the Draw Cell after a notebook cell
     insert(anchorElement) {

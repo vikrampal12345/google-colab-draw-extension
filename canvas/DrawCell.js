@@ -31,6 +31,25 @@ export class DrawCell {
         const cell = document.createElement("div");
         cell.className = "draw-cell";
 
+        cell.addEventListener("click", (event) => {
+
+            // Remove selection from other Draw Cells
+            document.querySelectorAll(".draw-cell.selected").forEach((drawCell) => {
+                drawCell.classList.remove("selected");
+                drawCell.style.border = "1px solid #ccc";
+            });
+
+            // Select this Draw Cell
+            cell.classList.add("selected");
+
+            // Temporary visual indicator
+            cell.style.border = "2px solid #1a73e8";
+
+            console.log("Draw Cell Selected");
+
+            event.stopPropagation();
+        });
+
         // Temporary styles
         cell.style.border = "1px solid #ccc";
         cell.style.margin = "10px 0";
